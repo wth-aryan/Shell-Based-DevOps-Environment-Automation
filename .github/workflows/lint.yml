@@ -1,0 +1,19 @@
+name: Shell lint and tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shellcheck-and-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck
+      - name: Run ShellCheck
+        run: shellcheck --external-sources provision.sh lib/*.sh steps/*.sh tests/*.sh
+      - name: Run tests
+        run: bash tests/test_provision.sh
